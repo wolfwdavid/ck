@@ -13,3 +13,6 @@ build/
 vegan-not-vegan/
 contact-capture/
 food-rescue/
+
+# generated project sites, each its own git repo
+sites/

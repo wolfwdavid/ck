@@ -61,7 +61,9 @@
 		<p class="note note-error">Could not reach the site: {item.error}</p>
 	{/if}
 
-	<GithubBlock status={item.github} repo={item.project.repo} {now} />
+	{#if !item.project.collection}
+		<GithubBlock status={item.github} repo={item.project.repo} {now} />
+	{/if}
 
 	<section class="block" aria-label="Live data">
 		<h3 class="block-title">Live data</h3>
@@ -71,6 +73,11 @@
 			<CapturePanel data={item.manifest.data} url={item.url} {qrUrl} onQr={(t) => (qrOverride = t === item.url ? null : t)} />
 		{:else if item.live?.kind === 'sheet-csv'}
 			<SheetPanel board={item.live.board} url={item.url} {now} />
+		{:else if item.manifest?.data.kind === 'collection'}
+			{@const d = item.manifest.data}
+			<p class="note">
+				{d.notes} notes · {d.images} images · {d.documents} documents · {d.media} audio and video
+			</p>
 		{:else if item.liveError}
 			<p class="note note-error">Live data unavailable: {item.liveError}</p>
 		{:else if item.status === 'live'}

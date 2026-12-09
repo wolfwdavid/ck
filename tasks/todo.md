@@ -68,3 +68,10 @@
 ### Review
 - The reply job only runs for the owner, members and collaborators; comments from anyone else are neither answered nor sent to the model.
 - The bot can only post comments. Labels and closing notes stay manual.
+
+## Collection sites (2026-12-08)
+- [x] `project-site/` SvelteKit template (home, note pages) sharing the dashboard's tokens
+- [x] `tools/build-sites.py`: content from pendallum's tracked files, web-sized images, private files withheld, emails and phone numbers redacted
+- [x] 39 sites built locally (39/39 `vite build` ok); screenshots at 390px and 1280px, no page errors, no horizontal scroll
+- [x] Dashboard: `collection` manifest kind + test, cards without the GitHub block (rate limit)
+- [x] `tools/publish-sites.sh`: repos created, Pages on Actions, pushed

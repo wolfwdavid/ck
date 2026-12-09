@@ -7,7 +7,8 @@ export type SheetCsvData = {
 	publishedCsvUrl: string;
 	sample: string;
 };
-export type ManifestData = FlipbookData | CaptureData | SheetCsvData;
+export type CollectionData = { kind: 'collection'; notes: number; images: number; documents: number; media: number };
+export type ManifestData = FlipbookData | CaptureData | SheetCsvData | CollectionData;
 
 export type Manifest = {
 	slug: string;
@@ -40,6 +41,10 @@ function parseData(v: unknown): ManifestData | null {
 			const sample = str(v.sample) ? v.sample : '';
 			if (!sheetId && !publishedCsvUrl && !sample) return null;
 			return { kind: 'sheet-csv', sheetId, tab, publishedCsvUrl, sample };
+		}
+		case 'collection': {
+			const n = (x: unknown) => (typeof x === 'number' && x >= 0 ? x : 0);
+			return { kind: 'collection', notes: n(v.notes), images: n(v.images), documents: n(v.documents), media: n(v.media) };
 		}
 		default:
 			return null;

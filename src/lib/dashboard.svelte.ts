@@ -9,6 +9,7 @@ import { liveUrl, projects, type Project } from './projects';
 export type LivePanel =
 	| { kind: 'flipbook'; summary: FlipbookSummary }
 	| { kind: 'capture' }
+	| { kind: 'collection' }
 	| { kind: 'sheet-csv'; board: BoardSummary };
 
 export type ProjectState = {
@@ -49,7 +50,7 @@ async function loadLive(manifest: Manifest, url: string): Promise<LivePanel> {
 	const d = manifest.data;
 	if (d.kind === 'flipbook') return { kind: 'flipbook', summary: await fetchFlipbook(url, d.content) };
 	if (d.kind === 'sheet-csv') return { kind: 'sheet-csv', board: await fetchBoard(d, url) };
-	return { kind: 'capture' };
+	return { kind: d.kind };
 }
 
 const message = (e: unknown) => (e instanceof Error ? e.message : String(e));
@@ -99,7 +100,8 @@ class Dashboard {
 				item.live = null;
 			}
 		})();
-		const gh = fetchGithub(item.project.repo).then((g) => (item.github = g));
+		// Three GitHub calls per card would pass the 60-an-hour anonymous limit with 40 collection sites.
+		const gh = item.project.collection ? null : fetchGithub(item.project.repo).then((g) => (item.github = g));
 		await Promise.all([site, gh]);
 	}
 

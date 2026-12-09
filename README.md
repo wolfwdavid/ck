@@ -14,6 +14,20 @@ The list lives in `src/lib/projects.ts`. Each project is its own repo and GitHub
 | contact-capture | `wolfwdavid/ck-contact-capture` |
 | food-rescue | `wolfwdavid/ck-food-rescue` |
 
+### Collection sites
+
+The other 39 projects (writing, images, documents and recordings from the `pendallum` archive) each have a site built from one shared SvelteKit template, in a repo named `wolfwdavid/ck-<slug>`. The list is `src/lib/collections.json`.
+
+- `project-site/` is the template. `tools/build-sites.py` fills it once per project and writes `sites/<slug>/` (not tracked here; each is its own repo).
+- `tools/publish-sites.sh` commits each site, creates its repo if needed and pushes; a GitHub Actions workflow in each repo deploys it to Pages.
+- Audio and video are linked to Google Drive, not copied. Files holding other people's contact details are counted on the site but never published; the rules are at the top of `build-sites.py`.
+- Their dashboard cards show counts from `ck.json` and skip the GitHub block, to stay under GitHub's anonymous rate limit.
+
+```sh
+uv run --with pillow --with pillow-heif python tools/build-sites.py --build   # all sites; add slugs to limit
+bash tools/publish-sites.sh                                                  # push them
+```
+
 ## Project log
 
 The log panel at the top of the dashboard is backed by the issues of this repo. There is no server and no token in the page.

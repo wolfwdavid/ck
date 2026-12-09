@@ -25,6 +25,11 @@ describe('parseManifest', () => {
 		});
 	});
 
+	it('accepts a collection manifest and defaults missing counts to 0', () => {
+		const m = parseManifest({ ...base, data: { kind: 'collection', notes: 7, images: 2 } });
+		expect(m?.data).toEqual({ kind: 'collection', notes: 7, images: 2, documents: 0, media: 0 });
+	});
+
 	it('accepts a flipbook manifest', () => {
 		const m = parseManifest({ ...base, data: { kind: 'flipbook', content: 'data/content.json' } });
 		expect(m?.data.kind).toBe('flipbook');

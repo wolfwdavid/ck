@@ -1,0 +1,14 @@
+{
+	"slug": "sample",
+	"name": "Sample project",
+	"blurb": "Placeholder content. tools/build-sites.py replaces this file for each project.",
+	"accent": "#b5551f",
+	"repo": "wolfwdavid/ck",
+	"driveFolders": [],
+	"notes": [{ "slug": "first-note", "title": "First note", "date": "2026-01-01", "body": "Hello." }],
+	"images": [],
+	"documents": [],
+	"media": [],
+	"other": [],
+	"privateCount": 0
+}
