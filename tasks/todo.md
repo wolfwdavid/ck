@@ -75,3 +75,15 @@
 - [x] 39 sites built locally (39/39 `vite build` ok); screenshots at 390px and 1280px, no page errors, no horizontal scroll
 - [x] Dashboard: `collection` manifest kind + test, cards without the GitHub block (rate limit)
 - [x] `tools/publish-sites.sh`: repos created, Pages on Actions, pushed
+- [x] Published (2026-12-09): 39 public repos `wolfwdavid/ck-<slug>`, every `ck.json` returns 200; live dashboard shows 42 cards, none down, no page errors
+
+### Review
+- Each site is an archive page of what the project folder holds, not a designed site. Thin ones (recordings or withheld files only): Tara, Videos from Hard Drive, Rehearsal, Live Performances, Contacts, Grants and Awards, Artist Roadmap, Magic.
+- Withheld from the public sites: 18 files with other people's contact details (counted only); grant applications, Artist Roadmap worksheets and fonts (listed by title only); emails and phone numbers inside notes (redacted). Audio and video are Drive links.
+- Two projects named in `pendallum/PROJECTS.md` have no files and so no site: the Titties app and the Vegan Musician App.
+- The publish run was killed once at 22/39 when the machine ran low on memory; the script is idempotent, so re-running it finished the rest.
+- Editorial, grant, alt-text and transcription tools for these projects are in the private repo `wolfwdavid/ck-tools` (`ai_tools/ck_tools/` on this machine). Checked with `--dry-run` only: no API key on this machine.
+
+### Owner follow-ups
+- [ ] Read through the published sites (personal writing, photos of people, Office Hours) and say what should come down
+- [ ] Set `ANTHROPIC_API_KEY` and run each `ck_tools` command once against the live API

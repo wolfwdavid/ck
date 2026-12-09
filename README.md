@@ -28,6 +28,10 @@ uv run --with pillow --with pillow-heif python tools/build-sites.py --build   # 
 bash tools/publish-sites.sh                                                  # push them
 ```
 
+### Writing and media tools
+
+Editorial notes, grant drafts, image alt text and transcripts for these projects come from `ck_tools.py`, in the private repo `wolfwdavid/ck-tools`. Its README lists the commands.
+
 ## Project log
 
 The log panel at the top of the dashboard is backed by the issues of this repo. There is no server and no token in the page.
