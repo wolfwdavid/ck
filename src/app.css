@@ -394,7 +394,8 @@ button {
 	border-color: var(--accent);
 }
 
-.pill-checking {
+.pill-checking,
+.pill-draft {
 	background: var(--cream);
 	color: var(--ink-soft);
 }

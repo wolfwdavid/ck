@@ -84,6 +84,24 @@
 - The publish run was killed once at 22/39 when the machine ran low on memory; the script is idempotent, so re-running it finished the rest.
 - Editorial, grant, alt-text and transcription tools for these projects are in the private repo `wolfwdavid/ck-tools` (`ai_tools/ck_tools/` on this machine). Checked with `--dry-run` only: no API key on this machine.
 
+## Lovable sites on GitHub Pages (2026-12-20)
+
+Two projects in the "ana's Lovable" workspace: Liberatory Learners (TanStack Start, unpublished in Lovable) and Ananotana (published in Lovable; its code is not readable from this account: 403 `project_blocked_by_connection_access`).
+
+Decided with the owner: code reaches GitHub through Lovable's GitHub sync; the Pages copy of the contact form posts to FormSubmit; public repos now.
+
+- [x] Dashboard cards for both sites as `external` entries (2026-12-20): Ananotana links to ananotana.com; Liberatory Learners shows Draft and links to the Lovable preview. Checked in Chrome at 390px and 1280px: 44 cards, none down, no page errors
+- [ ] Owner: Connect GitHub in each Lovable project. Repo name must not be `ck-liberatory-learners` (taken by the collection site)
+- [ ] Owner: the email address the FormSubmit contact form should deliver to
+- [ ] Clone both repos next to `sites/`; check `.env` and history for anything that is not a publishable key
+- [ ] Liberatory Learners: static build for Pages in a separate vite config (base path, prerender all routes), leaving Lovable's own build untouched
+- [ ] Liberatory Learners: copy the 7 images served from Lovable's `/__l5e/assets-v1/` path into the repo
+- [ ] Liberatory Learners: ContactForm posts to FormSubmit in the Pages build only
+- [ ] Ananotana: same static build; check what the EmailOctopus signup needs once the code is readable
+- [ ] Each repo: `.github/workflows/deploy.yml`, `ck.json`, Pages set to Actions
+- [ ] Dashboard: `site` manifest kind + test, two entries in `src/lib/projects.ts`, README table
+- [ ] Verify: both sites load at 390px and 1280px with no page errors, every route by direct URL, form submits, dashboard shows both cards Live
+
 ### Owner follow-ups
 - [ ] Read through the published sites (personal writing, photos of people, Office Hours) and say what should come down
 - [ ] Set `ANTHROPIC_API_KEY` and run each `ck_tools` command once against the live API

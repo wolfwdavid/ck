@@ -20,7 +20,7 @@
 	const refreshed = $derived(
 		dashboard.loading ? 'Refreshing…' : dashboard.refreshedAt ? `Refreshed ${relativeTime(dashboard.refreshedAt.toISOString(), now)}` : 'Not refreshed yet'
 	);
-	const repos = [DASHBOARD_REPO, ...projects.map((p) => p.repo)];
+	const repos = [DASHBOARD_REPO, ...projects.flatMap((p) => p.repo ?? [])];
 </script>
 
 <svelte:head>

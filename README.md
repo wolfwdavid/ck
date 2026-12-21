@@ -28,6 +28,15 @@ uv run --with pillow --with pillow-heif python tools/build-sites.py --build   # 
 bash tools/publish-sites.sh                                                  # push them
 ```
 
+### Sites hosted elsewhere
+
+A project entry with `external` is a site that has no repo here and no `ck.json`: its name and blurb live in `src/lib/projects.ts`, and its card shows only the status, QR code and links. The status check can only tell that the host answers. `draft` marks a site that is not public yet; it is not checked.
+
+| Project | Where |
+| --- | --- |
+| ananotana | https://ananotana.com/ (built in Lovable) |
+| liberatory-learners-site | Lovable preview, not published yet |
+
 ### Writing and media tools
 
 Editorial notes, grant drafts, image alt text and transcripts for these projects come from `ck_tools.py`, in the private repo `wolfwdavid/ck-tools`. Its README lists the commands.
