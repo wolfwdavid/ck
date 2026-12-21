@@ -48,13 +48,9 @@ export const projects: Project[] = [
 	},
 	{
 		slug: 'liberatory-learners-site',
-		live: 'https://id-preview--49a84fea-7f29-403d-8c6a-fac487bb6455.lovable.app/',
-		accent: '#b5551f',
-		external: {
-			name: 'Liberatory Learners website',
-			blurb: 'The school website: curriculum, live classes, recorded classes and worksheets.',
-			draft: true
-		}
+		repo: 'wolfwdavid/ck-liberatory-learners-site',
+		live: 'https://wolfwdavid.github.io/ck-liberatory-learners-site/',
+		accent: '#b5551f'
 	},
 	...collections.map((c): Project => ({
 		slug: c.slug,

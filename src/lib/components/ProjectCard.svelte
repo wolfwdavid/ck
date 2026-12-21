@@ -69,7 +69,7 @@
 		<GithubBlock status={item.github} repo={item.project.repo} {now} />
 	{/if}
 
-	{#if !external}
+	{#if !external && item.manifest?.data.kind !== 'site'}
 	<section class="block" aria-label="Live data">
 		<h3 class="block-title">Live data</h3>
 		{#if item.live?.kind === 'flipbook'}

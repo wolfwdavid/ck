@@ -10,6 +10,7 @@ export type LivePanel =
 	| { kind: 'flipbook'; summary: FlipbookSummary }
 	| { kind: 'capture' }
 	| { kind: 'collection' }
+	| { kind: 'site' }
 	| { kind: 'sheet-csv'; board: BoardSummary };
 
 export type ProjectState = {

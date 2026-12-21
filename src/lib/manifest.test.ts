@@ -25,6 +25,10 @@ describe('parseManifest', () => {
 		});
 	});
 
+	it('accepts a site manifest', () => {
+		expect(parseManifest({ ...base, data: { kind: 'site' } })?.data).toEqual({ kind: 'site' });
+	});
+
 	it('accepts a collection manifest and defaults missing counts to 0', () => {
 		const m = parseManifest({ ...base, data: { kind: 'collection', notes: 7, images: 2 } });
 		expect(m?.data).toEqual({ kind: 'collection', notes: 7, images: 2, documents: 0, media: 0 });
