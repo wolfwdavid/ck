@@ -16,7 +16,7 @@ export type LivePanel =
 export type ProjectState = {
 	project: Project;
 	url: string;
-	status: 'checking' | 'live' | 'down' | 'draft';
+	status: 'checking' | 'live' | 'down';
 	error: string;
 	manifest: Manifest | null;
 	live: LivePanel | null;
@@ -82,24 +82,8 @@ class Dashboard {
 	}
 
 	private async loadOne(item: ProjectState) {
-		const { external } = item.project;
-		if (external?.draft) {
-			item.status = 'draft';
-			return;
-		}
 		item.status = 'checking';
 		item.error = '';
-		if (external) {
-			// shortcut: an opaque request only proves the host answers, so a 5xx still reads as live. Give the site a ck.json to upgrade.
-			try {
-				await fetch(item.url, { mode: 'no-cors', cache: 'no-store' });
-				item.status = 'live';
-			} catch (e) {
-				item.status = 'down';
-				item.error = message(e);
-			}
-			return;
-		}
 		const site = (async () => {
 			try {
 				item.manifest = await loadManifest(item.url);
@@ -118,8 +102,7 @@ class Dashboard {
 			}
 		})();
 		// Three GitHub calls per card would pass the 60-an-hour anonymous limit with 40 collection sites.
-		const { repo, collection } = item.project;
-		const gh = collection || !repo ? null : fetchGithub(repo).then((g) => (item.github = g));
+		const gh = item.project.collection ? null : fetchGithub(item.project.repo).then((g) => (item.github = g));
 		await Promise.all([site, gh]);
 	}
 

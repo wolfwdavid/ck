@@ -13,9 +13,8 @@
 	let toast = $state('');
 	let toastTimer: ReturnType<typeof setTimeout> | undefined;
 
-	const external = $derived(item.project.external);
-	const name = $derived(item.manifest?.name ?? external?.name ?? item.project.slug);
-	const blurb = $derived(item.manifest?.blurb || external?.blurb || '');
+	const name = $derived(item.manifest?.name ?? item.project.slug);
+	const blurb = $derived(item.manifest?.blurb ?? '');
 	const qrUrl = $derived(qrOverride ?? item.url);
 	
 	function showToast(text: string) {
@@ -58,18 +57,15 @@
 	{#if blurb}
 		<p class="blurb">{blurb}</p>
 	{/if}
-	{#if item.status === 'draft'}
-		<p class="note">Not published yet. Open goes to the Lovable preview, which needs a Lovable sign-in.</p>
-	{/if}
 	{#if item.status === 'down'}
 		<p class="note note-error">Could not reach the site: {item.error}</p>
 	{/if}
 
-	{#if !item.project.collection && item.project.repo}
+	{#if !item.project.collection}
 		<GithubBlock status={item.github} repo={item.project.repo} {now} />
 	{/if}
 
-	{#if !external && item.manifest?.data.kind !== 'site'}
+	{#if item.manifest?.data.kind !== 'site'}
 	<section class="block" aria-label="Live data">
 		<h3 class="block-title">Live data</h3>
 		{#if item.live?.kind === 'flipbook'}
@@ -100,9 +96,7 @@
 		<div class="actions">
 			<button class="btn" type="button" onclick={share}>Share</button>
 			<a class="btn btn-primary" href={item.url} target="_blank" rel="noopener">Open</a>
-			{#if item.project.repo}
-				<a class="btn btn-wide" href="https://github.com/{item.project.repo}" target="_blank" rel="noopener">Repo</a>
-			{/if}
+			<a class="btn btn-wide" href="https://github.com/{item.project.repo}" target="_blank" rel="noopener">Repo</a>
 		</div>
 	</section>
 

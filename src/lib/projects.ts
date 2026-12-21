@@ -1,16 +1,7 @@
 import collections from './collections.json';
 
 // collection: a generated project site (tools/build-sites.py); its card skips the GitHub block.
-// external: a site hosted elsewhere, with no repo and no ck.json; draft means it is not public yet.
-export type Project = {
-	slug: string;
-	repo?: string;
-	live: string;
-	accent: string;
-	devLive?: string;
-	collection?: true;
-	external?: { name: string; blurb: string; draft?: true };
-};
+export type Project = { slug: string; repo: string; live: string; accent: string; devLive?: string; collection?: true };
 
 export const OWNER = 'wolfwdavid';
 export const DASHBOARD_REPO = 'wolfwdavid/ck';
@@ -39,12 +30,9 @@ export const projects: Project[] = [
 	},
 	{
 		slug: 'ananotana',
-		live: 'https://ananotana.com/',
-		accent: '#6b3fa0',
-		external: {
-			name: 'Ana Not Ana',
-			blurb: 'Artist website: songs and albums, music and social links, the press kit, and the email list signup.'
-		}
+		repo: 'wolfwdavid/ck-ananotana',
+		live: 'https://wolfwdavid.github.io/ck-ananotana/',
+		accent: '#6b3fa0'
 	},
 	{
 		slug: 'liberatory-learners-site',

@@ -86,21 +86,19 @@
 
 ## Lovable sites on GitHub Pages (2026-12-20)
 
-Two projects in the "ana's Lovable" workspace: Liberatory Learners (TanStack Start, unpublished in Lovable) and Ananotana (published in Lovable; its code is not readable from this account: 403 `project_blocked_by_connection_access`).
+Two projects in the "ana's Lovable" workspace. GitHub sync was never connected, so both are one-time copies.
 
-Decided with the owner: code reaches GitHub through Lovable's GitHub sync; the Pages copy of the contact form posts to FormSubmit; public repos now.
+- [x] Liberatory Learners: source read out of Lovable, images fetched through the signed-in preview, static build with TanStack Start prerender; repo `wolfwdavid/ck-liberatory-learners-site`
+- [x] Ananotana: code not readable from this account (403 `project_blocked_by_connection_access`), so `tools/mirror-site.py` mirrors the published site; repo `wolfwdavid/ck-ananotana`
+- [x] Dashboard: `site` manifest kind + test, two entries in `src/lib/projects.ts`, README
+- [x] Verified live in Chrome at 390px and 1280px: Liberatory Learners 8/8 pages, navigation, accordion, not-found page; Ananotana 15 of 52 pages sampled, navigation, no errors, no requests to ananotana.com or Lovable; dashboard shows both cards Live
+- [ ] Owner: the email address for the Liberatory Learners contact form (`FORMSUBMIT_TARGET` repo variable; until then the page shows a notice)
+- [ ] Owner: confirm the interns' bios and the payment handles on the Liberatory Learners copy should be public
+- [ ] Owner: connect GitHub in Lovable (or have Ana grant access) if the copies should follow Lovable edits
 
-- [x] Dashboard cards for both sites as `external` entries (2026-12-20): Ananotana links to ananotana.com; Liberatory Learners shows Draft and links to the Lovable preview. Checked in Chrome at 390px and 1280px: 44 cards, none down, no page errors
-- [ ] Owner: Connect GitHub in each Lovable project. Repo name must not be `ck-liberatory-learners` (taken by the collection site)
-- [ ] Owner: the email address the FormSubmit contact form should deliver to
-- [ ] Clone both repos next to `sites/`; check `.env` and history for anything that is not a publishable key
-- [ ] Liberatory Learners: static build for Pages in a separate vite config (base path, prerender all routes), leaving Lovable's own build untouched
-- [ ] Liberatory Learners: copy the 7 images served from Lovable's `/__l5e/assets-v1/` path into the repo
-- [ ] Liberatory Learners: ContactForm posts to FormSubmit in the Pages build only
-- [ ] Ananotana: same static build; check what the EmailOctopus signup needs once the code is readable
-- [ ] Each repo: `.github/workflows/deploy.yml`, `ck.json`, Pages set to Actions
-- [ ] Dashboard: `site` manifest kind + test, two entries in `src/lib/projects.ts`, README table
-- [ ] Verify: both sites load at 390px and 1280px with no page errors, every route by direct URL, form submits, dashboard shows both cards Live
+### Review
+- The Liberatory Learners not-found page logs a React hydration warning (the shell is rendered without a route); the page still shows correctly.
+- Ananotana forms (newsletter, contact, Office Hours) are replaced by links to the same form on ananotana.com; events and editable text are frozen at the copy date.
 
 ### Owner follow-ups
 - [ ] Read through the published sites (personal writing, photos of people, Office Hours) and say what should come down

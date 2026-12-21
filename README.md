@@ -28,14 +28,16 @@ uv run --with pillow --with pillow-heif python tools/build-sites.py --build   # 
 bash tools/publish-sites.sh                                                  # push them
 ```
 
-### Sites hosted elsewhere
+### Websites built in Lovable
 
-A project entry with `external` is a site that has no repo here and no `ck.json`: its name and blurb live in `src/lib/projects.ts`, and its card shows only the status, QR code and links. The status check can only tell that the host answers. `draft` marks a site that is not public yet; it is not checked.
+Two sites are built and edited in Lovable and copied to GitHub Pages. Their `ck.json` has the kind `site`, so their cards show status, GitHub activity and the QR code, with no live data block.
 
-| Project | Where |
-| --- | --- |
-| ananotana | https://ananotana.com/ (built in Lovable) |
-| liberatory-learners-site | Lovable preview, not published yet |
+| Project | Repo | How the copy is made |
+| --- | --- | --- |
+| ananotana | `wolfwdavid/ck-ananotana` | `uv run python tools/mirror-site.py` downloads the published site at ananotana.com into `sites/ananotana/` and rewrites its addresses for Pages. Push that folder to update the copy. |
+| liberatory-learners-site | `wolfwdavid/ck-liberatory-learners-site` | A copy of the Lovable source in `sites/liberatory-learners-site/`, changed to build as static pages. Its README lists the differences. |
+
+Neither copy follows later edits in Lovable on its own, and forms that need Lovable's server do not send from the copies.
 
 ### Writing and media tools
 
@@ -102,4 +104,4 @@ BASE_PATH=/ck npm run build && npm run verify
 
 ## GitHub rate limit
 
-The page calls the GitHub API without signing in, which allows 60 requests an hour per visitor. Each refresh makes up to 11 requests (three per project repo, two for the log). Unchanged responses come back as 304 and do not count.
+The page calls the GitHub API without signing in, which allows 60 requests an hour per visitor. Each refresh makes up to 17 requests (three per project repo outside the collection sites, two for the log). Unchanged responses come back as 304 and do not count.
