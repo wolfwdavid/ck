@@ -16,3 +16,9 @@ food-rescue/
 
 # generated project sites, each its own git repo
 sites/
+
+# local planning notes
+.planning/
+CLAUDE.md
+.claude/
+tasks/*.md
