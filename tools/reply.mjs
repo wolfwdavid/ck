@@ -17,7 +17,9 @@ export const trusted = (/** @type {any} */ item) => item?.user?.login === BOT ||
  */
 export function buildMessages(issue, comments) {
 	const labels = (issue.labels ?? []).map((/** @type {any} */ l) => l.name).join(', ');
-	const first = `${issue.user.login} opened note #${issue.number}${labels ? ` [${labels}]` : ''}: ${issue.title}${issue.body ? `\n\n${issue.body}` : ''}`;
+	// a stranger's note gets a run once someone with repo access comments on it, so its text is dropped like a stranger's comment
+	const text = trusted(issue) ? `: ${issue.title}${issue.body ? `\n\n${issue.body}` : ''}` : ' (text left out: the author has no repo access)';
+	const first = `${issue.user.login} opened note #${issue.number}${labels ? ` [${labels}]` : ''}${text}`;
 	const turns = [{ role: /** @type {'user' | 'assistant'} */ ('user'), content: first }];
 	for (const c of comments.filter(trusted)) {
 		if (!c.body?.trim()) continue;
